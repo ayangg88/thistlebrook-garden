@@ -1,0 +1,161 @@
+/* Thistlebrook Farm — fresh greens, cream and sky blue. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #bfe3f0;
+  color: #2c3e22;
+}
+body.weather-rain { background: #a9c8d8; }
+body.weather-snow { background: #dcebf5; }
+
+#app { max-width: 1280px; margin: 0 auto; padding: 6px 10px; }
+
+/* ---- Top bar ---- */
+#topbar {
+  display: flex; gap: 14px; align-items: stretch;
+  background: #fffdf2; border: 3px solid #5b8c4a; border-radius: 12px;
+  padding: 4px 14px; box-shadow: 0 2px 0 #3e6b32;
+}
+#title-block { flex: 1.1; }
+#title-block h1 { font-size: 23px; color: #2f6b2f; letter-spacing: 0.5px; }
+#subtitle { font-size: 12px; color: #6b7a5e; font-style: italic; }
+#day-block { flex: 1.6; text-align: center; }
+#day-line { font-size: 16px; }
+#calendar { display: flex; gap: 2px; justify-content: center; margin-top: 3px; flex-wrap: wrap; }
+.cal-day {
+  width: 17px; height: 17px; font-size: 9px; line-height: 17px; text-align: center;
+  background: #e8f3d8; border: 1px solid #b5cfa0; border-radius: 3px; color: #5a6b4a;
+}
+.cal-day.past { background: #cfe3b8; color: #8aa074; }
+.cal-day.today { background: #ffcf4d; border-color: #d99e00; color: #5a3d00; font-weight: bold; transform: scale(1.25); }
+.cal-label { font-size: 10px; color: #6b7a5e; align-self: center; margin-left: 6px; }
+#weather-line { font-size: 12px; color: #4a7a9e; margin-top: 2px; }
+#purse-block { flex: 1; text-align: right; }
+#coins-line { font-size: 20px; color: #8a6d00; }
+#goal-bar {
+  position: relative; height: 16px; background: #e8e0c8; border: 2px solid #b5a642;
+  border-radius: 8px; overflow: hidden; margin: 3px 0;
+}
+#goal-fill { height: 100%; background: linear-gradient(90deg, #ffd94d, #f5a623); width: 16%; }
+#goal-text { position: absolute; inset: 0; font-size: 11px; line-height: 13px; color: #5a3d00; font-weight: bold; }
+#water-line { font-size: 12px; color: #3a6b8a; }
+
+/* ---- Middle columns ---- */
+#middle { display: flex; gap: 10px; margin-top: 8px; }
+#left-panel, #right-panel { width: 258px; flex-shrink: 0; }
+#garden-wrap { flex: 1; }
+section {
+  background: #fffdf2; border: 2px solid #7ba05b; border-radius: 10px;
+  padding: 6px 10px; margin-bottom: 6px;
+}
+section h2 { font-size: 15px; color: #2f6b2f; margin-bottom: 6px; }
+.note { font-size: 11px; color: #6b7a5e; font-style: italic; margin-top: 6px; line-height: 1.35; }
+
+/* ---- Tools & can ---- */
+#can-box { display: flex; gap: 8px; align-items: center; background: #e3f2fd; border-radius: 8px; padding: 6px; }
+#can-icon { font-size: 26px; }
+#can-name { font-weight: bold; font-size: 14px; }
+#can-gauge { height: 12px; background: #cfe8f7; border: 1px solid #7fb3d5; border-radius: 6px; overflow: hidden; margin: 3px 0; }
+#can-fill { height: 100%; background: #2e9be6; width: 100%; }
+#can-text { font-size: 11px; color: #2a5a7a; }
+#tool-row { display: flex; gap: 4px; margin-top: 6px; }
+.tool-btn {
+  flex: 1; padding: 5px 2px; font-size: 12px; font-family: inherit; cursor: pointer;
+  background: #eef6df; border: 2px solid #8aa874; border-radius: 7px; color: #2c3e22;
+}
+.tool-btn.active { background: #ffd94d; border-color: #d99e00; font-weight: bold; }
+.key {
+  display: inline-block; background: #fff; border: 1px solid #999; border-radius: 3px;
+  font-size: 9px; padding: 0 3px; color: #555;
+}
+#tool-hint { font-size: 12px; margin-top: 6px; }
+
+/* ---- Seeds ---- */
+.seed-btn {
+  display: grid; grid-template-columns: 26px 1fr; gap: 1px 6px; width: 100%; text-align: left;
+  padding: 3px 7px; margin-bottom: 3px; font-family: inherit; cursor: pointer;
+  background: #f4f9e8; border: 2px solid #b5cfa0; border-radius: 8px; color: #2c3e22;
+}
+.seed-btn.selected { background: #fff3bf; border-color: #d99e00; box-shadow: 0 0 0 2px #ffd94d; }
+.seed-icon { font-size: 20px; grid-row: span 2; }
+.seed-name { font-size: 14px; font-weight: bold; }
+.seed-meta { font-size: 11px; color: #6b7a5e; }
+.seed-price { grid-column: 2; font-size: 11px; color: #8a6d00; }
+
+/* ---- Basket ---- */
+.basket-row { display: flex; justify-content: space-between; font-size: 13px; padding: 2px 0; }
+.basket-row.jam-row { color: #a33d6b; font-weight: bold; }
+.empty-note { font-size: 12px; color: #8a8a7a; font-style: italic; }
+#sell-btn, #jam-btn {
+  width: 100%; margin-top: 6px; padding: 7px; font-size: 13px; font-family: inherit; cursor: pointer;
+  background: #ffd94d; border: 2px solid #d99e00; border-radius: 8px; font-weight: bold; color: #5a3d00;
+}
+#jam-btn { background: #f7c6d9; border-color: #c25a8a; color: #6b1f45; }
+#jam-line { font-size: 12px; margin-top: 5px; }
+
+/* ---- Stream strip ---- */
+#stream-strip {
+  display: flex; gap: 10px; align-items: center;
+  background: linear-gradient(90deg, #cfeeff, #a8dcf5);
+  border: 2px solid #5a9ec4; border-radius: 10px; padding: 4px 12px; margin-bottom: 8px;
+}
+#wheel { font-size: 26px; animation: spin 6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#stream-text { font-size: 13px; color: #1f4d6b; flex: 1; }
+#duck-strip { font-size: 22px; letter-spacing: 2px; }
+
+/* ---- Beds ---- */
+#beds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bed {
+  background: #8a5a33; border: 3px solid #5e3a1e; border-radius: 10px;
+  padding: 4px 7px 5px; cursor: pointer; min-height: 100px; color: #fff8e6;
+}
+.bed.empty { background: #7a4a28; }
+.bed.wet { border-color: #3e6b32; }
+.bed.dry { border-color: #a8763e; }
+.bed.ripe { background: #6b8f3e; box-shadow: 0 0 0 3px #ffd94d; animation: glow 1.2s ease-in-out infinite alternate; }
+@keyframes glow { from { box-shadow: 0 0 0 2px #ffd94d; } to { box-shadow: 0 0 0 5px #ffb700; } }
+.bed.pest { border-color: #c0392b; }
+.bed-top { display: flex; justify-content: space-between; font-size: 10px; }
+.bed-num { font-weight: bold; }
+.pest-tag { color: #ffd2d2; font-weight: bold; }
+.fav-tag { color: #ffe98a; font-weight: bold; }
+.plant { font-size: 28px; text-align: center; line-height: 1.15; }
+.empty-plant { opacity: 0.55; }
+.bed-name { font-size: 13px; font-weight: bold; text-align: center; }
+.bed-stage { font-size: 11px; text-align: center; color: #ffe9b0; min-height: 14px; }
+.moist { height: 7px; background: rgba(0,0,0,0.35); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.moist-fill { height: 100%; background: #4db2ff; }
+.bed-moist { font-size: 10px; text-align: center; color: #cfe8ff; margin-top: 2px; }
+
+/* ---- Garden foot ---- */
+#garden-foot { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+#end-day-btn {
+  padding: 9px 18px; font-size: 15px; font-family: inherit; cursor: pointer; flex-shrink: 0;
+  background: #2f6b2f; color: #fff; border: 2px solid #1e4d1e; border-radius: 9px; font-weight: bold;
+}
+#log {
+  flex: 1; background: #fffdf2; border: 2px solid #7ba05b; border-radius: 9px;
+  padding: 8px 10px; font-size: 13px; font-style: italic; min-height: 38px;
+}
+
+/* ---- Market / seasons / help ---- */
+#market-day-badge { color: #c25a2a; font-size: 13px; }
+#market-countdown { font-size: 12px; color: #6b7a5e; margin-bottom: 6px; }
+.order-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; padding: 4px 0; border-bottom: 1px dashed #c9d8b0;
+}
+.order-row.done { opacity: 0.55; }
+.order-done { color: #2f6b2f; font-weight: bold; font-size: 12px; }
+.order-btn {
+  padding: 3px 8px; font-size: 12px; font-family: inherit; cursor: pointer;
+  background: #cfe8a8; border: 2px solid #5b8c4a; border-radius: 6px;
+}
+.order-btn:disabled { background: #e8e8e0; border-color: #bbb; color: #999; cursor: default; }
+.season-row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
+.season-row.current { font-weight: bold; color: #2f6b2f; background: #e8f3d8; border-radius: 5px; padding: 3px 5px; }
+.season-row.past-season { opacity: 0.55; }
+#help-box ol { font-size: 11px; margin-left: 15px; line-height: 1.3; }
+#bottombar { text-align: center; font-size: 11px; color: #5a7a8a; margin-top: 4px; font-style: italic; }
